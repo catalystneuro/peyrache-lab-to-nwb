@@ -32,6 +32,8 @@ miniscope_arc = [
     "ndx-miniscope",
     "roiextractors",
     "tqdm",
+    # Frame-gate detection uses the lab's scipy.signal.find_peaks rule.
+    "scipy",
 ]
 # DANDI:000939: HED annotation of the published sleep states
 dandi_000939 = [
