@@ -32,7 +32,7 @@ NWBFile:
 # Added after NWBFile.session_description when the raw session is added to its published
 # DANDI:001676 file (processed_nwbfile_path in convert_session.py). Not passed to NeuroConv.
 ProcessedSessionDescription: >
-  The processed data includes DF/F traces, ROI footprints, CellReg registration, and the 2D
+  The processed data includes DF/F traces, ROI masks, CellReg registration, and the 2D
   position and head direction from OptiTrack.
 
 Subject:
