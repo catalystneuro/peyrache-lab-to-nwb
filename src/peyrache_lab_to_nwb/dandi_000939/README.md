@@ -50,6 +50,7 @@ All of this is set in `metadata.yaml`.
 | `metadata.yaml` | Dandiset version, HED schema versions, and the meaning, HED and ontology term of each state |
 | `convert_session.py` | `session_to_nwb`: download one session and export the annotated file |
 | `convert_all_sessions.py` | `dataset_to_nwb`: run `session_to_nwb` on every session |
+| `upload_all_sessions.py` | `dataset_to_dandi`: annotate and upload every session, one at a time |
 | `notebooks/sleep_states_hed_demo.ipynb` | Runs the conversion on one session and shows the result |
 
 ## Installation
@@ -134,5 +135,29 @@ Tests: `pytest tests/test_dandi_000939.py`.
 
 ## Upload
 
-The annotated files would replace the published ones in a new version of DANDI:000939. Confirm with the lab
-before uploading, and decide whether the upload goes to the DANDI sandbox or the production archive.
+The lab agreed to add the annotated files to DANDI:000939. `dataset_to_dandi` replaces the published files
+in the draft version of the Dandiset:
+
+```python
+from peyrache_lab_to_nwb.dandi_000939.upload_all_sessions import dataset_to_dandi
+
+dataset_to_dandi(
+    dandiset_id="000939",
+    dandi_instance="dandi",
+    staging_dir_path="/Volumes/T9/nwb_output/dandi_000939",
+    download_dir_path="/Volumes/T9/source_data/dandi/000939",
+)
+```
+
+For each session it downloads the published file, exports the annotated file to
+`{staging_dir_path}/{dandiset_id}/{asset_path}`, uploads it with the DANDI client (which validates it
+first), checks that the draft asset changed, and deletes both local files. One session is on disk at a
+time, so it needs about 60 GB free. Pass `delete_local_files=False` to keep the files.
+
+It stops at the first session that fails. Running it again skips the sessions already uploaded, which are
+the ones whose draft asset has a different checksum from the published file.
+
+The API key is read from `DANDI_API_KEY`. To test on the sandbox, create a Dandiset there, set
+`DANDI_SANDBOX_API_KEY`, and pass its ID with `dandi_instance="dandi-sandbox"`.
+
+The upload changes the draft only. Publishing the new version is a separate step on the Dandiset page.
