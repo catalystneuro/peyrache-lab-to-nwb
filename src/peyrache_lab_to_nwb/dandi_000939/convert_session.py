@@ -63,11 +63,12 @@ def add_sleep_state_meanings(nwbfile: NWBFile, metadata: dict, type_map=None) ->
 
     sleep_states = nwbfile.intervals[SLEEP_STATES_TABLE_NAME]
     state_column = sleep_states[SLEEP_STATE_COLUMN_NAME]
+    # A session can lack a state (sub-A3728 ses-210309b has no REM period). Every file gets all the meanings.
     values_in_file = set(state_column[:])
-    if values_in_file != set(states):
+    if not values_in_file <= set(states):
         raise ValueError(
             f"The '{SLEEP_STATE_COLUMN_NAME}' column holds {sorted(values_in_file)}, "
-            f"but the metadata defines {sorted(states)}."
+            f"but the metadata defines only {sorted(states)}."
         )
     if nwbfile.external_resources is not None:
         raise ValueError("The file already has external resources (HERD), which cannot be extended on disk.")

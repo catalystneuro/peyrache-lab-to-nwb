@@ -38,7 +38,7 @@ miniscope_arc = [
 # DANDI:000939: HED annotation of the published sleep states
 dandi_000939 = [
     "ndx-hed==0.3.0",
-    "dandi",
+    "dandi>=0.85.0",  # the archive rejects older clients
     "h5py",
     "pyyaml",
 ]
